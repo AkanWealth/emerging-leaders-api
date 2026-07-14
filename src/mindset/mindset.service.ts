@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron } from '@nestjs/schedule';
 
 @Injectable()
 export class MindsetService {
@@ -42,8 +42,8 @@ export class MindsetService {
     return group.items[0];
   }
 
-  /** Daily job: advance progress only (no notifications) */
-  @Cron(CronExpression.EVERY_DAY_AT_9AM)
+  /** Weekly job (Mondays at 6am): advance progress only (no notifications) */
+  @Cron('0 6 * * 1')
 async advanceMindsets() {
   const users = await this.prisma.user.findMany();
   const groups = await this.prisma.mindsetGroup.findMany({
