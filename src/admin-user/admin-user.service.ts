@@ -329,7 +329,16 @@ export class AdminUserService {
   ) {
     const user = await this.prisma.user.update({
       where: { id: userId },
-      data: { status },
+      data: {
+        status,
+        // Reactivating an account also cancels a pending deletion
+        ...(status === 'ACTIVE' && {
+          deletionScheduledAt: null,
+          deletionCodeHash: null,
+          deletionCodeExpiresAt: null,
+          deletionCodeAttempts: 0,
+        }),
+      },
     });
 
     await this.prisma.activityLog.create({

@@ -114,6 +114,13 @@ async login(email: string, name: string) {
 
 
   async getTokens(user: { id: string; email: string; isAdmin: boolean }) {
+  const account = await this.usersService.findById(user.id);
+  if (account?.deletionScheduledAt) {
+    throw new ForbiddenException(
+      'This account is scheduled for deletion. Contact support to cancel.',
+    );
+  }
+
   const [accessToken, refreshToken] = await Promise.all([
     this.jwtService.signAsync(
       {

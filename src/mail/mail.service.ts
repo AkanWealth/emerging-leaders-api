@@ -218,6 +218,28 @@ export class MailService {
     }
   }
 
+  async sendAccountDeletionCode(email: string, code: string) {
+    await this.client.sendEmail({
+      From: this.senderEmail,
+      To: email,
+      Subject: 'Your account deletion code',
+      TextBody: `Your code to delete your Emerging Leaders account is ${code}. It expires in 15 minutes. If you did not ask for this, ignore this email and nothing will change.`,
+      HtmlBody: `<p>Your code to delete your Emerging Leaders account is <strong>${code}</strong>.</p><p>It expires in 15 minutes. If you did not ask for this, ignore this email and nothing will change.</p>`,
+      MessageStream: 'outbound',
+    });
+  }
+
+  async sendAccountDeletionScheduled(email: string, deleteOn: string) {
+    await this.client.sendEmail({
+      From: this.senderEmail,
+      To: email,
+      Subject: 'Your account will be deleted',
+      TextBody: `Your Emerging Leaders account is now disabled and will be permanently deleted on ${deleteOn}. To cancel, contact support before then.`,
+      HtmlBody: `<p>Your Emerging Leaders account is now disabled and will be permanently deleted on <strong>${deleteOn}</strong>.</p><p>To cancel, contact support before then.</p>`,
+      MessageStream: 'outbound',
+    });
+  }
+
   async sendTicketStatusUpdateEmail(
     to: string,
     fullName: string,

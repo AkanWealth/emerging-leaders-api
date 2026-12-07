@@ -609,6 +609,10 @@ model User {
   Address                                    String?
   postalcode                                 Int?
   country                                    String?
+  deletionScheduledAt                        DateTime?
+  deletionCodeHash                           String?
+  deletionCodeExpiresAt                      DateTime?
+  deletionCodeAttempts                       Int                      @default(0)
   ActivityLog                                ActivityLog[]
   budgets                                    Budget[]
   Category                                   Category[]
@@ -642,6 +646,7 @@ model User {
   @@index([city])
   @@index([country])
   @@index([createdAt])
+  @@index([deletionScheduledAt])
   @@index([email])
   @@index([firstname])
   @@index([gender])

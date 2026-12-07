@@ -62,6 +62,7 @@ import { BudgetNotificationService } from './budget-notification/budget-notifica
 import { BudgetNotificationController } from './budget-notification/budget-notification.controller';
 import { BudgetNotificationModule } from './budget-notification/budget-notification.module';
 import { GoalNotificationModule } from './goal-notification/goal-notification.module';
+import { AccountDeletionModule } from './account-deletion/account-deletion.module';
 
 
 @Module({
@@ -103,6 +104,7 @@ import { GoalNotificationModule } from './goal-notification/goal-notification.mo
     MindsetModule,
     BudgetNotificationModule,
     GoalNotificationModule,
+    AccountDeletionModule,
   ],
   controllers: [AppController, IncomeController, BudgetController, AnalyticsController, AdminUserController, TicketController, RecurringIncomeController, CurrencyController, NotificationsController, AssessmentCategoryController, NotebookController, Module2Controller, BudgetNotificationController], // Only controllers here that don't belong to other modules
   providers: [AppService, IncomeService, BudgetService, AnalyticsService, AdminUserService, TicketService, RecurringIncomeService, CurrencyService, NotificationsService, AssessmentCategoryService, NotebookService, Module2Service, AssessmentCronService, BudgetNotificationService],      // Same with providers
